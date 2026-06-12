@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Locating the Mouse Cursor Demo</title>
+
+<style>
+body{
+    margin:0;
+    height:200vh;
+    font-family:Arial,sans-serif;
+    transition:background-color 0.2s;
+}
+
+.info{
+    position:fixed;
+    top:10px;
+    left:10px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    z-index:1000;
+}
+
+.particle{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    pointer-events:none;
+    animation:fade 1s linear forwards;
+}
+
+@keyframes fade{
+    from{
+        opacity:1;
+        transform:scale(1);
+    }
+    to{
+        opacity:0;
+        transform:scale(3);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="info">
+<h3>Locating the Mouse Cursor</h3>
+
+<p>Client X: <span id="cx">0</span></p>
+<p>Client Y: <span id="cy">0</span></p>
+
+<p>Page X: <span id="px">0</span></p>
+<p>Page Y: <span id="py">0</span></p>
+</div>
+
+<script>
+
+document.addEventListener("mousemove", function(event){
+
+document.getElementById("cx").textContent = event.clientX;
+document.getElementById("cy").textContent = event.clientY;
+
+document.getElementById("px").textContent = event.pageX;
+document.getElementById("py").textContent = event.pageY;
+
+let red = Math.floor((event.clientX/window.innerWidth)*255);
+let blue = 255-red;
+
+document.body.style.backgroundColor =
+`rgb(${red},150,${blue})`;
+
+let particle = document.createElement("div");
+particle.classList.add("particle");
+
+particle.style.left = event.pageX + "px";
+particle.style.top = event.pageY + "px";
+
+particle.style.backgroundColor =
+`rgb(${red},100,${blue})`;
+
+document.body.appendChild(particle);
+
+setTimeout(()=>{
+particle.remove();
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
